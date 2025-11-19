@@ -1,0 +1,23 @@
+name: Wordsearch CI
+
+on: [push]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build wordsearch
+        run: make
+
+      - name: Run wordsearch with provided files
+        run: ./wordsearch puzzle.txt < words.txt > solved.txt
+
+      - name: Upload solved.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: solved
+          path: solved.txt
+
