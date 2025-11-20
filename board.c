@@ -1,4 +1,5 @@
 #include "board.h"
+#include "output.h"
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
