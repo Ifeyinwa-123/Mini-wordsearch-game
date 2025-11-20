@@ -114,7 +114,7 @@ char* read_board (FILE* file, int* rows, int* columns) {
 }
 
 // Creates a copy of the puzzle
-char* copy_board(const char* board, int rows, int columns) {
+char* copy_board(const char* original, int rows, int columns) {
     int size = rows * columns;
     char* copy = malloc(size);
     if (!copy) {
