@@ -5,7 +5,7 @@
 #include <stdio.h>
 
 // Reads puzzle from file and returns allocated 2D array
-char* read_board(FILE* file, int* rows, int* columns) {
+char* read_board (FILE* file, int* rows, int* columns) {
     // Read number of columns 
     if (fscanf(file, "%d", columns) != 1) {
         output_error("Could not read number of columns from puzzle file");
@@ -14,14 +14,15 @@ char* read_board(FILE* file, int* rows, int* columns) {
     
     // Validate columns value
     if (*columns <= 0) {
-        output_error_format("Invalid number of columns: %d (must be positive)", *columns);
+        output_error("Invalid number of columns (must be positive)");
         return NULL;
     }
     
     
-    // Skip whitespace after the number
+    
     int c;
     while ((c = fgetc(file)) != EOF && isspace(c)) {
+	    // Skip whitespace after the number
     }
     
     // If we consumed a non-whitespace character, put it back
@@ -82,11 +83,7 @@ char* read_board(FILE* file, int* rows, int* columns) {
     // Calculate number of rows based on total characters and columns
     if (pos % *columns != 0) {
         free(buffer);
-        output_error_format(
-            "Number of puzzle characters (%d) is not a multiple of columns (%d). "
-            "Puzzle may be incomplete or corrupted.", 
-            pos, *columns
-        );
+        output_error("Number of puzzle characters is not a multiple of columns. Puzzle may be incomplete or corrupted.");
         return NULL;
     }
     
@@ -95,7 +92,7 @@ char* read_board(FILE* file, int* rows, int* columns) {
     // Validate reasonable row count
     if (*rows <= 0) {
         free(buffer);
-        output_error_format("Invalid number of rows: %d", *rows);
+        output_error("Invalid number of rows");
         return NULL;
     }
     
