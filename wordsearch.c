@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
     }
     
     // Read the puzzle
-    puzzle = read_puzzle(puzzle_file, &rows, &columns);
+    puzzle = read_board(puzzle_file, &rows, &columns);
     if (!puzzle) {
         if (argc > 1) fclose(puzzle_file);
         return EXIT_FAILURE;
@@ -72,16 +72,15 @@ int main(int argc, char* argv[]) {
     
     // Check for read errors on stdin
     if (ferror(stdin)) {
-        free_puzzle(puzzle);
+        free_board(puzzle);
         free(marked);
         output_error("Error reading words from standard input");
         return EXIT_FAILURE;
-    }
-    
+
     // Create output puzzle with marked words
-    output_puzzle_arr = copy_puzzle(puzzle, rows, columns);
+    output_puzzle_arr = copy_board(puzzle, rows, columns);
     if (!output_puzzle_arr) {
-        free_puzzle(puzzle);
+        free_board(puzzle);
         free(marked);
         return EXIT_FAILURE;
     }
@@ -97,8 +96,8 @@ int main(int argc, char* argv[]) {
     output_puzzle(output_puzzle_arr, rows, columns);
     
     // Clean up memory
-    free_puzzle(puzzle);
-    free_puzzle(output_puzzle_arr);
+    free_board(puzzle);
+    free_board(output_puzzle_arr);
     free(marked);
     
     return EXIT_SUCCESS;
