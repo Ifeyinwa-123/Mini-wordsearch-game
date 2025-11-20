@@ -49,7 +49,7 @@ int main(int argc, char* argv[]) {
     size_t word_buffer_size = INITIAL_WORD_BUFFER;
     char* word = malloc(word_buffer_size);
     if (!word) {
-        free_puzzle(puzzle);
+        free_board(puzzle);
         free(marked);
         output_error("Memory allocation failed for word buffer");
         return EXIT_FAILURE;
