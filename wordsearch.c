@@ -4,6 +4,7 @@
 #include "board.h"
 #include "search.h"
 #include "output.h"
+#include <ctype.h>
 
 // No fixed maximum - words can be up to *columns in length
 #define INITIAL_WORD_BUFFER 1024  // Reasonable starting size
@@ -39,7 +40,7 @@ int main(int argc, char* argv[]) {
     // Create marked array
     marked = calloc(rows * columns, sizeof(char));
     if (!marked) {
-        free_puzzle(puzzle);
+        free_board(puzzle);
         output_error("Memory allocation failed for marked array");
         return EXIT_FAILURE;
     }
@@ -76,7 +77,7 @@ int main(int argc, char* argv[]) {
         free(marked);
         output_error("Error reading words from standard input");
         return EXIT_FAILURE;
-
+    }
     // Create output puzzle with marked words
     output_puzzle_arr = copy_board(puzzle, rows, columns);
     if (!output_puzzle_arr) {
